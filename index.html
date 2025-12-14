@@ -1,25 +1,49 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Convertidor de Monedas/Criptomonedas</title>
-  <link rel="stylesheet" href="styles.css">
+    <title>Cotizador de Criptomonedas</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/script.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize8.0.1/normalize.min.css">
+    <link href="https://fonts.googleapis.com/css?family=Rebas+Neue&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/skeleton/2.0.4/skeleton.min.css">
 </head>
-<body>
-  <h1>Convertidor de Monedas/Criptomonedas</h1>
-  <form>
-    <label for="monedaOrigen">Moneda de origen:</label>
-    <select id="monedaOrigen">
-      <!-- opciones de monedas -->
-    </select>
-    <label for="monto">Monto:</label>
-    <input type="number" id="monto">
-    <label for="monedaDestino">Moneda de destino:</label>
-    <select id="monedaDestino">
-      <!-- opciones de monedas -->
-    </select>
-    <button id="convertir">Convertir</button>
-    <p id="resultado"></p>
-  </form>
-  <script src="script.js"></script>
+<body onload="opcionesCriptomoneda()">
+    <div class="contenedor">
+        <div class="row">
+            <div class="one-half column">
+                <h1 class="head">Cotizador de Criptomonedas al Instante</h1>
+                    <form action="#" id="formulario">
+                  <div class="row">
+                      <div id="msj-error"></div>
+                      <label>Elige tu Moneda</label>
+                      <select 
+                          onChange="cotizarMoneda()"
+                          id="moneda"
+                      >
+                          <option value="">- Seleccione -</option>
+                          <option value="USD">Dólar de Estados Unidos</option>
+                          <option value="MXN">Peso Mexicano</option>
+                          <option value="EUR">Euro</option>
+                          <option value="GBP">Libra Esterlina</option>
+
+                      </select>
+                        <label>Elige tu Criptomoneda</label>
+                      <select 
+                          onchange="cotizarMoneda()"
+                          id="criptomoneda"
+                      >
+
+                  </select>
+                  <button 
+                  type="button"
+                  class="boton"
+                  onclick="cotizarMoneda()"
+                  >Calcular</button>
+                </form>
+                <div class="resultado" id="divResultado"></div>
+            </div>
+        </div>
+    </div>
 </body>
 </html>
