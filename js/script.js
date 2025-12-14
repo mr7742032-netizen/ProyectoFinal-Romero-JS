@@ -55,7 +55,7 @@ const cotizar=async(moneda="USD", cripto="BTC")=>{
 }
 
 const mostrarError = (elemento, mensaje) => {
-    const divError = document.querySelector(#${elemento});
+    const divError = document.querySelector(elemento);
     divError.innerHTML = <p class="red darken-4 error">${mensaje}</p>;
     setTimeout(() => (divError.innerHTML = ""), 2000);
 }
